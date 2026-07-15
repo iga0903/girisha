@@ -1,0 +1,353 @@
+/* ==========================
+   リセット
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==========================
+   全体
+========================== */
+
+body{
+    background: antiquewhite;
+    font-family: "Shippori Mincho", serif;
+}
+
+/* ページ全体 */
+
+.wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+/* サイト全体 */
+
+.container{
+    width:min(95%,1400px);
+}
+
+/* ==========================
+   Header
+========================== */
+
+header{
+    padding:4vw 0;
+}
+
+/* ロゴ */
+
+.rogo{
+    display:block;
+    width:80%;
+    max-width:900px;
+    height:auto;
+    margin:0 auto;
+}
+
+/* ==========================
+   説明文
+========================== */
+
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:45vh;
+}
+
+/* テキスト */
+
+.fontH{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:0.4em;
+
+    text-align:center;
+
+    font-family:"Kaisei Decol", serif;
+
+    font-size:clamp(18px,2.5vw,38px);
+
+    font-weight:bold;
+
+    color:#4a3b2a;
+
+    line-height:1.7;
+}
+
+/* 3行固定 */
+
+.line{
+    white-space:nowrap;
+}
+
+/* ==========================
+   フェードイン
+========================== */
+
+.fade-in{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+
+}
+
+.fade-in.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* ==========================
+   Main
+========================== */
+
+main{
+
+    background:linear-gradient(
+        to bottom,
+        antiquewhite,
+        #f8f5ef,
+        white
+    );
+
+    min-height:100vh;
+
+    padding:5vw 0;
+
+}
+
+/* ==========================
+   質問カード
+========================== */
+
+.question{
+
+    width:min(90%,900px);
+
+    margin:5vw auto;
+
+    padding:3vw;
+
+    background:white;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    text-align:center;
+}
+
+/* ==========================
+   質問文
+========================== */
+
+.main-fot{
+
+    font-size:2.3vw;
+
+    font-weight:bold;
+
+    margin-bottom:50px;
+
+    color:#333;
+
+}
+
+/* ==========================
+   選択肢
+========================== */
+
+.choices{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:clamp(10px,2vw,30px);
+
+}
+
+/* ラジオボタン非表示 */
+
+input[type="radio"]{
+
+    display:none;
+
+}
+
+/* ==========================
+   丸
+========================== */
+
+.circle{
+
+    border:3px solid #80674a;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    cursor:pointer;
+
+    background:white;
+
+    transition:.3s;
+
+    aspect-ratio:1;
+}
+
+/* 大 */
+
+.large{
+
+    width:clamp(55px,6vw,95px);
+
+}
+
+/* 中 */
+
+.medium{
+
+    width:clamp(42px,5vw,75px);
+
+}
+
+/* 小 */
+
+.small{
+
+    width:clamp(28px,3.8vw,50px);
+
+}
+
+/* ホバー */
+
+.circle:hover{
+
+    transform:scale(1.1);
+
+    background:#d9c7aa;
+
+}
+
+/* 選択 */
+
+input[type="radio"]:checked + .circle{
+
+    background:#80674a;
+
+    transform:scale(1.15);
+
+}
+
+/* ==========================
+   ラベル
+========================== */
+
+.labels{
+
+    width:min(80%,700px);
+
+    margin:25px auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:clamp(15px,1.5vw,22px);
+
+    color:#80674a;
+
+}
+
+/* ==========================
+   ボタン
+========================== */
+
+button{
+
+    display:block;
+
+    margin:60px auto;
+
+    padding:15px 40px;
+
+    font-size:clamp(18px,1.8vw,26px);
+
+    font-family:"Shippori Mincho", serif;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#80674a;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#5f4b34;
+
+    transform:scale(1.05);
+
+}
+
+/* ==========================
+   Footer
+========================== */
+
+footer{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#666;
+
+}
+
+/* ==========================
+   スマホ対応
+========================== */
+
+@media (max-width:768px){
+
+    .hero{
+        min-height:35vh;
+    }
+
+    .question{
+        width:95%;
+        padding:25px;
+    }
+
+    .choices{
+        gap:10px;
+    }
+
+}
